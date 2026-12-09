@@ -1,4 +1,5 @@
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
+import { MockGitHub } from "@mockatoo/connect-authjs";
 import NextAuth, { type NextAuthConfig } from "next-auth";
 import GitHub from "next-auth/providers/github";
 import { accounts, db, sessions, users } from "./db/schema";
@@ -9,7 +10,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     accountsTable: accounts,
     sessionsTable: sessions,
   }),
-  providers: [GitHub],
+  providers: [process.env.NODE_ENV === "production" ? GitHub : MockGitHub()],
   basePath: "/api/auth",
   pages: {
     signIn: "/",
